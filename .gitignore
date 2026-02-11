@@ -1,0 +1,13 @@
+# Security
+.env
+
+# Dependencies
+node_modules/
+
+# System Files
+Thumbs.db
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/

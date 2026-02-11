@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alertas Anti-Fraude BFT</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="src/css/main.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-icon-container">
+                <i class="ph-fill ph-warning-octagon"></i>
+            </div>
+            <div class="header-title">
+                <h1>🚨 FRAUDE_DETECTADA 🚨</h1>
+                <p>Sistema de Registro de Ocorrências • Brasilfone</p>
+            </div>
+            <button class="theme-toggle" aria-label="Alternar tema">
+                <i class="ph ph-moon"></i>
+            </button>
+        </header>
+
+        <!-- Main Card -->
+        <main class="card">
+            <div class="card-header">
+                <i class="ph ph-file-text"></i>
+                <h2>Registro de Ocorrência</h2>
+            </div>
+
+            <form id="fraud-form" class="card-body">
+                <!-- Section: Data e Hora -->
+                <div class="form-divider">
+                    <span>DATA E HORA</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Data *</label>
+                        <div class="input-wrapper">
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Hora *</label>
+                        <div class="input-wrapper">
+                            <input type="time" id="time" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Dados do Cliente -->
+                <div class="form-divider">
+                    <span>DADOS DO CLIENTE</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="client-id">ID Cliente *</label>
+                        <input type="text" id="client-id" placeholder="Ex: 12345" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-name">Nome Cliente *</label>
+                        <input type="text" id="client-name" placeholder="Nome completo do cliente" required>
+                    </div>
+                </div>
+
+                <!-- Section: Detalhes -->
+                <div class="form-divider">
+                    <span>DETALHES DA OCORRÊNCIA</span>
+                </div>
+                <div class="form-group">
+                    <label for="destination">Destino *</label>
+                    <input type="text" id="destination" placeholder="Número / Rota / Canal" required>
+                </div>
+                <div class="form-group">
+                    <div class="label-row">
+                        <label for="observation">Texto / Observação *</label>
+                        <span class="char-count" id="char-count">0/500</span>
+                    </div>
+                    <textarea id="observation" rows="4" maxlength="500"
+                        placeholder="Descreva o conteúdo suspeito, mensagem ou observação relevante..."
+                        required></textarea>
+                </div>
+
+                <!-- Section: Ação e Responsável -->
+                <div class="form-divider">
+                    <span>AÇÃO E RESPONSÁVEL</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="action">Ação Tomada *</label>
+                        <select id="action" required>
+                            <option value="">Selecione a ação tomada</option>
+                            <option value="bloqueio">Bloqueio Imediato</option>
+                            <option value="monitoramento">Monitoramento</option>
+                            <option value="contato">Contato com Cliente</option>
+                            <option value="falso_positivo">Falso Positivo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="responsible">Responsável *</label>
+                        <input type="text" id="responsible" placeholder="Nome do analista responsável" required>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <div class="action-row primary">
+                        <button type="button" id="btn-generate" class="btn btn-primary">
+                            <i class="ph ph-file-text"></i> Gerar Resumo
+                        </button>
+                        <button type="button" id="btn-copy" class="btn btn-outline">
+                            <i class="ph ph-copy"></i> Copiar Resumo
+                        </button>
+                    </div>
+                    <div class="action-row secondary">
+                        <button type="submit" id="btn-send" class="btn btn-success">
+                            <i class="ph ph-paper-plane-right"></i> Enviar
+                        </button>
+                        <button type="button" id="btn-clear" class="btn btn-danger-outline">
+                            <i class="ph ph-trash"></i> Limpar
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="draft-status">
+                <i class="ph ph-floppy-disk"></i>
+                <span id="draft-msg">Rascunho salvo automaticamente</span>
+            </div>
+            <div class="footer-divider"></div>
+            <button id="btn-clear-draft" class="btn-link">LIMPAR RASCUNHO</button>
+        </footer>
+    </div>
+    <script src="src/js/app.js"></script>
+</body>
+
+</html>
