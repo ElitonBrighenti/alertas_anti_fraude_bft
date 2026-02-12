@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "n8n-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "supergateway",
+        "--streamableHttp",
+        "https://n8n.forgedigital.cloud/mcp-server/http",
+        "--header",
+        "authorization:Bearer <eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1MDQzZjM5Mi04ZmFmLTQ1MTQtOTA2Yi1jNDkwNDRlZGUxODIiLCJpc3MiOiJuOG4iLCJhdWQiOiJtY3Atc2VydmVyLWFwaSIsImp0aSI6IjIwYzBjZjY3LWJlODktNDFiZi04OTc2LTZiMDMyYWExNjIxNSIsImlhdCI6MTc3MDkwODc5Mn0.tU5QBklr1Qz319CAXc8wIKMnW5V7J2qdYOhsyfQw0sU>"
+      ]
+    }
+  }
+}
