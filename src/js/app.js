@@ -81,6 +81,59 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 2000);
     }
 
+    // 3.1 Webhook Submission
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const btnSend = document.getElementById('btn-send');
+        const originalText = btnSend.innerHTML;
+
+        // 1. Loading State
+        btnSend.disabled = true;
+        btnSend.innerHTML = '<i class="ph ph-spinner ph-spin"></i> Enviando...';
+
+        try {
+            // 2. Prepare Payload
+            const payload = {
+                data: document.getElementById('date').value,
+                hora: document.getElementById('time').value,
+                cliente_id: document.getElementById('client-id').value,
+                cliente_nome: document.getElementById('client-name').value,
+                destino: document.getElementById('destination').value,
+                observacao: observationInput.value,
+                acao: document.getElementById('action').value,
+                responsavel: document.getElementById('responsible').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // 3. Send Request
+            const response = await fetch('https://n8n.ativos.capital/webhook/teste_antigravity', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (response.ok) {
+                alert('✅ Ocorrência enviada com sucesso!');
+                // Clear form and local storage
+                form.reset();
+                localStorage.removeItem(STORAGE_KEY);
+                charCount.textContent = '0/500';
+            } else {
+                throw new Error('Erro na resposta do servidor');
+            }
+        } catch (error) {
+            console.error('Erro no envio:', error);
+            alert('❌ Erro ao enviar ocorrência. Verifique o console ou tente novamente.');
+        } finally {
+            // 4. Reset Button
+            btnSend.disabled = false;
+            btnSend.innerHTML = originalText;
+        }
+    });
+
     // 4. Clear Draft
     btnClearDraft.addEventListener('click', () => {
         if (confirm('Tem certeza que deseja limpar o rascunho salvo?')) {
