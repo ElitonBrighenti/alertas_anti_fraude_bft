@@ -42,7 +42,9 @@ document.addEventListener('DOMContentLoaded', () => {
             destination: document.getElementById('destination').value,
             observation: observationInput.value,
             action: document.getElementById('action').value,
-            responsible: document.getElementById('responsible').value
+            responsible: document.getElementById('responsible').value,
+            spamText: document.getElementById('spam-text').value,
+            blockingProfile: document.getElementById('blocking-profile').value
         };
 
         localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
@@ -61,6 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
             observationInput.value = draft.observation || '';
             document.getElementById('action').value = draft.action || '';
             document.getElementById('responsible').value = draft.responsible || '';
+            document.getElementById('spam-text').value = draft.spamText || '';
+            document.getElementById('blocking-profile').value = draft.blockingProfile || '';
 
             // Update char count
             charCount.textContent = `${draft.observation ? draft.observation.length : 0}/500`;
@@ -103,6 +107,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 observacao: observationInput.value,
                 acao: document.getElementById('action').value,
                 responsavel: document.getElementById('responsible').value,
+                texto_spam: document.getElementById('spam-text').value,
+                perfil_bloqueio: document.getElementById('blocking-profile').value,
                 timestamp: new Date().toISOString()
             };
 
@@ -180,8 +186,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const obs = observationInput.value;
         const action = document.getElementById('action').value;
         const resp = document.getElementById('responsible').value;
+        const spamText = document.getElementById('spam-text').value;
+        const blockingProfile = document.getElementById('blocking-profile').value;
 
-        return `🚨 REGISTRO DE FRAUDE 🚨\n\n📅 Data/Hora: ${date} às ${time}\n👤 Cliente: ${clientName} (ID: ${clientId})\n📍 Destino: ${destination}\n📝 Observação: ${obs}\n\n🛡️ Ação Tomada: ${action}\n👨‍💻 Responsável: ${resp}`;
+        return `🚨 REGISTRO DE FRAUDE 🚨\n\n📅 Data/Hora: ${date} às ${time}\n👤 Cliente: ${clientName} (ID: ${clientId})\n📍 Destino: ${destination}\n📝 Observação: ${obs}\n\n🚫 Spam Bloqueado: ${spamText}\n🔒 Perfil: ${blockingProfile}\n🛡️ Ação Tomada: ${action}\n👨‍💻 Responsável: ${resp}`;
     }
 
     // 7. Clear Form
